@@ -1,5 +1,5 @@
 /**
- * The notes service, as fleet-sdk serves it to the gateway: its schema
+ * The notes service, as the fleet SDK serves it to the gateway: its schema
  * (proto/notes/v1/notes.proto), and its calls, each answered from the
  * notebook of the box it comes from, as the gateway says, so that a box
  * reaches its own notebook alone.
@@ -9,7 +9,7 @@
 import {create} from '@bufbuild/protobuf';
 import {timestampFromDate} from '@bufbuild/protobuf/wkt';
 import {Code, ConnectError} from '@connectrpc/connect';
-import {boxOf, type ServiceDefinition} from '@sleepymug/fleet-sdk';
+import {boxOf, type ServiceDefinition} from '@sleepymug/fleet';
 import {descriptors} from './gen/descriptors.ts';
 import {type Note, NoteSchema, Notes} from './gen/notes/v1/notes_pb.ts';
 import type {Kept, Notebooks} from './notebooks.ts';

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {TestGateway} from '@sleepymug/fleet/testing';
+import {TestGateway} from '@sleepymug/fleet-gateway/testing';
 import {Notebooks} from './notebooks.ts';
 import {notesService} from './service.ts';
 

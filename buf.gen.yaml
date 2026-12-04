@@ -5,6 +5,6 @@ plugins:
     out: src/gen
     opt: [target=ts, import_extension=ts]
   # The schema with its comments, src/gen/descriptors.ts, which the server
-  # stages: fleet-sdk's.
+  # stages: the fleet SDK's.
   - local: protoc-gen-fleet
     out: src/gen

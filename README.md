@@ -1,7 +1,7 @@
 # fleet-notes
 
 A service of fleet's gateway
-(https://github.com/TauFleet/fleet/blob/main/docs/fleet/services/index.md), and the
+(https://github.com/TauFleet/fleet/blob/main/docs/fleet-gateway/services/index.md), and the
 example of one: a notebook of short notes, each with tags to find it by
 later. Each box made with it has a notebook of its own, which fleet-notes
 keeps in memory while it runs, so the notes outlast the box's processes,
@@ -9,7 +9,7 @@ not the server's: a demo keeps nothing anywhere; a box made later has a
 notebook of its own.
 It is a schema and a server alone: a box's programs use its client. It is
 the project fleet's guide to writing a service walks through
-(https://github.com/TauFleet/fleet/blob/main/docs/fleet/services/writing.md),
+(https://github.com/TauFleet/fleet/blob/main/docs/fleet-gateway/services/writing.md),
 in a repository of its own, as a service's is.
 
 ## Provides
@@ -22,26 +22,26 @@ in a repository of its own, as a service's is.
   and when it was kept; and `Tagged { tag }`, the notes with the tag, oldest
   first.
 - The command `fleet-notes`, which serves the service to the gateway, at
-  its address as fleet-sdk finds it
-  (https://github.com/TauFleet/fleet/blob/main/docs/fleet-sdk/index.md), until
+  its address as the fleet SDK finds it
+  (https://github.com/TauFleet/fleet/blob/main/docs/fleet/index.md), until
   interrupted.
 - `@sleepymug/fleet-notes/service`: `notesService(notebooks)`, the service as
-  fleet-sdk's `serve` takes it.
+  the fleet SDK's `serve` takes it.
 
 ## Design
 
 - **A box's notebook** is named by the box's id, as the gateway says it
-  (fleet-sdk's `boxOf`), never as the box does, so a box reaches only its
+  (the fleet SDK's `boxOf`), never as the box does, so a box reaches only its
   own; a call from a client, not a box, is refused.
 - **Its schema** is generated with `pnpm gen`, `buf generate`: its code in
   `src/gen`, protoc-gen-es's, and the schema itself, with its comments, as
-  `src/gen/descriptors.ts`, fleet-sdk's `protoc-gen-fleet`'s, which it
+  `src/gen/descriptors.ts`, the fleet SDK's `protoc-gen-fleet`'s, which it
   stages.
 
 ## Built on
 
-- `@sleepymug/fleet-sdk`'s `serve` and `boxOf`.
-- `@sleepymug/fleet/testing`'s `TestGateway`, for its test.
+- `@sleepymug/fleet`'s `serve` and `boxOf`.
+- `@sleepymug/fleet-gateway/testing`'s `TestGateway`, for its test.
 
 ## The project
 
@@ -49,9 +49,9 @@ What a service's repository holds, and whose each part is:
 
 | File | What it is |
 |---|---|
-| `package.json` | The package, its command, `fleet-notes`, its export, `./service`; Connect and protobuf its own, which fleet-sdk takes as peers |
+| `package.json` | The package, its command, `fleet-notes`, its export, `./service`; Connect and protobuf its own, which the fleet SDK takes as peers |
 | `buf.yaml`, `proto/` | The schema, and its lint |
-| `buf.gen.yaml` | `pnpm gen`: protoc-gen-es's code, and fleet-sdk's `protoc-gen-fleet`'s `descriptors.ts`, into `src/gen`, emptied first |
+| `buf.gen.yaml` | `pnpm gen`: protoc-gen-es's code, and the fleet SDK's `protoc-gen-fleet`'s `descriptors.ts`, into `src/gen`, emptied first |
 | `src/service.ts` | The service's definition and its routes |
 | `src/notebooks.ts` | What it keeps, in memory |
 | `src/main.ts` | The server |
@@ -68,7 +68,7 @@ pnpm lint
 
 ## How it runs
 
-With `fleet serve` running, `fleet-notes` registers the service, and a box
+With `fleet-gateway` running, `fleet-notes` registers the service, and a box
 made with it, `fleet box create --service notes`, has its client. In the
 box, `fleet box sh <box>`:
 

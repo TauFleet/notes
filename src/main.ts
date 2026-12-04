@@ -6,7 +6,7 @@
  */
 
 import {parseArgs} from 'node:util';
-import {Fleet} from '@sleepymug/fleet-sdk';
+import {Fleet} from '@sleepymug/fleet';
 import {Notebooks} from './notebooks.ts';
 import {notesService} from './service.ts';
 
