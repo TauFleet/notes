@@ -1,4 +1,5 @@
-- Commit directly to main branch for now.
+- Commit to the dev branch by default; merge it into main only when told
+  to explicitly.
 - Don't leave co-developed notes in commit message.
 - fleet-notes is the example of a fleet service in a repository of its
   own: it reaches fleet by its published packages alone, as any service's
