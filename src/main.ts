@@ -12,7 +12,7 @@ import {notesService} from './service.ts';
 
 const USAGE = `Usage: fleet-notes
 
-Serve the notes service to fleet's gateway, at $FLEET_SOCKET, or
+Serve the notes service to fleet's gateway, at $FLEET_ADDRESS, or
 ~/.fleet/fleet.sock, until interrupted: each box made with it has a notebook of
 its own, kept in memory while fleet-notes runs.
 `;
