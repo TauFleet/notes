@@ -68,8 +68,9 @@ pnpm lint
 
 ## How it runs
 
-With `fleet-gateway` running, `fleet-notes` registers the service, and a box
-made with it, `fleet box create --service notes`, has its client. In the
+With `fleet-gateway` running, `fleet-notes` registers the service, private,
+its user's, and a box that user makes with it, `fleet box create --service
+notes`, has its client. In the
 box, `fleet box sh <box>`:
 
 ```
