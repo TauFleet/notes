@@ -22,7 +22,9 @@ in a repository of its own, as a service's is.
   and when it was kept; and `Tagged { tag }`, the notes with the tag, oldest
   first.
 - The command `fleet-notes`, which serves the service to the gateway, at
-  its address as the fleet SDK finds it
+  its address and as the user of the token the fleet SDK finds,
+  `$FLEET_ADDRESS` and `$FLEET_TOKEN`, or the client config's, which
+  `fleet-gateway init` writes
   (https://github.com/TauFleet/fleet/blob/main/docs/fleet/index.md), until
   interrupted.
 - `@sleepymug/fleet-notes/service`: `notesService(notebooks)`, the service as
@@ -68,7 +70,8 @@ pnpm lint
 
 ## How it runs
 
-With `fleet-gateway` running, `fleet-notes` registers the service, private,
+With `fleet-gateway` running, and the client config
+`fleet-gateway init` writes, `fleet-notes` registers the service, private,
 its user's, and a box that user makes with it, `fleet box create --service
 notes`, has its client. In the
 box, `fleet box sh <box>`:
