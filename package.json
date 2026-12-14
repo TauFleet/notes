@@ -1,6 +1,7 @@
 {
   "name": "@sleepymug/fleet-notes",
   "version": "0.0.1",
+  "license": "MIT",
   "description": "A service of fleet's gateway, and the example of one: a notebook of short notes for each box, kept in memory while its server runs, which a box's programs reach through the notes service's client",
   "type": "module",
   "bin": {
