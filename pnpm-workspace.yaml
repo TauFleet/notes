@@ -5,6 +5,10 @@ allowBuilds:
   node-pty: true
   # Of pi-ai's, the gateway's models' library, as the workspace allows it.
   protobufjs: true
+# The framework's own packages, each released beside the others, newer than
+# the release age pnpm waits for.
+minimumReleaseAgeExclude:
+  - '@sleepymug/*'
 # Run its scripts on what is installed, by the workspace this repository may be
 # a part of, too, and install only when asked.
 verifyDepsBeforeRun: false
