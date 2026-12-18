@@ -26,7 +26,9 @@ in a repository of its own, as a service's is.
   `$FLEET_ADDRESS` and `$FLEET_TOKEN`, or the client config's, which
   `fleet-gateway init` writes
   (https://github.com/TauFleet/fleet/blob/main/docs/fleet/index.md), until
-  interrupted.
+  interrupted, or until the reader of its output is gone, as `fleet-notes |
+  head` leaves it, when it stops as an interrupt stops it and exits 141, as a
+  program that SIGPIPE ends, which Node ignores.
 - `@sleepymug/fleet-notes/service`: `notesService(notebooks)`, the service as
   the fleet SDK's `serve` takes it.
 

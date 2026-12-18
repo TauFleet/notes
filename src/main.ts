@@ -18,6 +18,30 @@ writes, until interrupted: each box made with it has a notebook of its own,
 kept in memory while fleet-notes runs.
 `;
 
+/**
+ * What the command does once the reader of its output is gone, as
+ * `fleet-notes … | head` leaves it once it read its lines, which SIGPIPE ends a
+ * program for, Node ignoring it and failing the write, EPIPE, in its place: it
+ * ends at once, saying nothing, 141, as a program SIGPIPE ends; serving, it
+ * stops as an interrupt stops it first.
+ */
+function readerGone(): void {
+  if (stopServing === undefined) process.exit(141);
+  process.exitCode = 141;
+  stopServing();
+}
+
+/** What stops the serving, as an interrupt does, while it serves. */
+let stopServing: (() => void) | undefined;
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code !== 'EPIPE' && error.code !== 'ERR_STREAM_DESTROYED') {
+      throw error;
+    }
+    readerGone();
+  });
+}
+
 try {
   const {values, positionals} = parseArgs({
     allowPositionals: true,
@@ -41,6 +65,7 @@ try {
           resolve();
         });
       }
+      stopServing = resolve;
     });
     await client.close();
   }
