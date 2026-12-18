@@ -34,7 +34,7 @@ test('each box keeps notes in a notebook of its own, through the notes client, o
     'curl',
     '-s',
     '--unix-socket',
-    first.path('/run/fleet/box/services.sock'),
+    first.path('/run/fleet/box/fleet.sock'),
     '-H',
     'content-type: application/json',
     '-d',

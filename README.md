@@ -84,6 +84,6 @@ console.log((await notes.tagged({ tag: 'shop' })).notes.map(note => note.text))
 ^D
 # node /fleet/programs/shop.mts
 [ 'buy milk' ]
-# curl -s --unix-socket /run/fleet/box/services.sock -H 'content-type: application/json' -d '{"tag":"shop"}' http://fleet/services/notes/notes.v1.Notes/Tagged
+# curl -s --unix-socket /run/fleet/box/fleet.sock -H 'content-type: application/json' -d '{"tag":"shop"}' http://fleet/services/notes/notes.v1.Notes/Tagged
 {"notes":[{"id":1,"text":"buy milk","tags":["shop"],"written":"2026-11-13T06:12:53.918Z"}]}
 ```
