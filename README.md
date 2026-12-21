@@ -3,7 +3,8 @@
 A service of fleet's gateway
 (https://github.com/TauFleet/fleet/blob/main/docs/fleet-gateway/services/index.md), and the
 example of one: a notebook of short notes, each with tags to find it by
-later. Each box made with it has a notebook of its own, which fleet-notes
+later. Each box that holds its `notes:call`, as every box does unless
+revoked, has its client and a notebook of its own, which fleet-notes
 keeps in memory while it runs, so the notes outlast the box's processes,
 not the server's: a demo keeps nothing anywhere; a box made later has a
 notebook of its own.
@@ -74,9 +75,10 @@ pnpm lint
 
 With `fleet-gateway` running, and the client config
 `fleet-gateway init` writes, `fleet-notes` registers the service, private,
-its user's, and a box that user makes with it, `fleet box create --service
-notes`, has its client. In the
-box, `fleet box sh <box>`:
+its user's, and a box that user makes after, `fleet box create`, has its
+client, holding its `notes:call`
+(https://github.com/TauFleet/fleet/blob/dev/docs/fleet-gateway/caps.md). In
+the box, `fleet box sh <box>`:
 
 ```
 # mkdir -p /fleet/programs && cat > /fleet/programs/shop.mts
