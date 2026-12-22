@@ -14,7 +14,7 @@ const USAGE = `Usage: fleet-notes
 
 Serve the notes service to fleet's gateway, as a user, at $FLEET_ADDRESS with
 $FLEET_TOKEN, else as fleet's client config says, which \`fleet-gateway init\`
-writes, until interrupted: each box made with it has a notebook of its own,
+writes, until interrupted: each box that calls it has a notebook of its own,
 kept in memory while fleet-notes runs.
 `;
 

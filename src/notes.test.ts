@@ -15,8 +15,8 @@ test('each box keeps notes in a notebook of its own, through the notes client, o
   const gateway = await TestGateway.open();
   t.after(() => gateway.close());
   await gateway.fleet.serve(notesService(new Notebooks()));
-  const first = await gateway.box({services: ['notes']});
-  const second = await gateway.box({services: ['notes']});
+  const first = await gateway.box();
+  const second = await gateway.box();
 
   assert.equal(await first.run(PROGRAM, ['add', 'buy milk', 'shop']), '1\n');
   assert.equal(await first.run(PROGRAM, ['add', 'call mum']), '2\n');
