@@ -70,8 +70,7 @@ try {
     await client.close();
   }
 } catch (error) {
-  process.stderr.write(
-    `fleet-notes: ${error instanceof Error ? error.message : String(error)}\n`,
-  );
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`fleet-notes: ${message}\n`);
   process.exitCode = 1;
 }
