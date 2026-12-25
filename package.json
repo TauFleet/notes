@@ -1,6 +1,6 @@
 {
   "name": "@sleepymug/fleet-notes",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "license": "MIT",
   "description": "A service of fleet's gateway, and the example of one: a notebook of short notes for each box, kept in memory while its server runs, which a box's programs reach through the notes service's client",
   "type": "module",
@@ -34,12 +34,12 @@
     "@bufbuild/protobuf": "^2.17.0",
     "@connectrpc/connect": "^2.4.2",
     "@connectrpc/connect-node": "^2.4.2",
-    "@sleepymug/fleet": "^0.0.6"
+    "@sleepymug/fleet": "^0.0.7"
   },
   "devDependencies": {
     "@bufbuild/buf": "1.75.0",
     "@bufbuild/protoc-gen-es": "2.17.0",
-    "@sleepymug/fleet-gateway": "^0.0.7",
+    "@sleepymug/fleet-gateway": "^0.0.8",
     "@types/node": "22.18.13",
     "eslint": "10.17.0",
     "eslint-plugin-jsdoc": "65.5.0",
